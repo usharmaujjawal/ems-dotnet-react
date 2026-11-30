@@ -1,0 +1,53 @@
+.attendance-container {
+  /* border: 10px solid red; */
+  height: 100vh;
+  padding: 1rem;
+  background-color: var(--dashboard-canvas);
+}
+
+.attendance-container > main {
+  display: grid;
+  grid-template-rows: 1fr 4fr;
+}
+
+.attendance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.attendance-cards > div {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: var(--border-width-sm) solid var(--dashboard-border);
+  padding: 3rem 1rem;
+}
+
+.attendance-section {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: var(--border-width-sm) solid var(--dashboard-border);
+  padding: 2rem;
+}
+
+.attendance-section > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.attendance-records {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.attendance-records > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.records-row {
+  border-bottom: var(--border-width-sm) solid var(--dashboard-border);
+}

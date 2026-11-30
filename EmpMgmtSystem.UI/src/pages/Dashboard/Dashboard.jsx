@@ -129,7 +129,7 @@ function Dashboard() {
             <ul className="options--section">
               <li className="left-panel--icons">
                 <CalendarCheckmark24Regular />
-                <span>Attendance</span>
+                <span onClick={() => navigate("/attendance")}>Attendance</span>
               </li>
               <li className="left-panel--icons">
                 <Clock24Regular />
