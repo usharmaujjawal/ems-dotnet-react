@@ -20,7 +20,7 @@ export default function Attendance() {
     },
   ];
 
-  const attendanceRecords = rawAttendanceRecords.map((item, index) => {
+  const attendanceRecords = rawAttendanceRecords.map((item) => {
     const hoursWorked =
       (new Date(item.checkOut) - new Date(item.checkIn)) / (1000 * 60 * 60);
     // since Date1 - Date2 returns the diff in milliseconds we need to divide by 1000(secs), 60(mins), 60(hours) - to get the exact hours diff
@@ -33,45 +33,97 @@ export default function Attendance() {
   });
 
   return (
-    <div className="attendance-container">
+    <div className="attendance-page">
       <header className="attendance-header">
-        <h2>My attendance</h2>
-        <h3>November 2026</h3>
+        <div className="attendance-heading">
+          <p className="attendance-eyebrow">Operations</p>
+          <h1>Attendance</h1>
+          <p className="attendance-summary">
+            <span>My attendance</span>
+            <span className="attendance-summary-divider" aria-hidden="true">
+              ·
+            </span>
+            <span>November 2026</span>
+          </p>
+        </div>
       </header>
-      <main>
-        <section className="attendance-cards">
-          <div>
-            <div>Present</div>
-            <div>13</div>
-          </div>
-          <div>
-            <div>Absent</div>
-            <div>1</div>
-          </div>
-          <div>
-            <div>Avg hours</div>
-            <div>8.2</div>
-          </div>
+
+      <main className="attendance-content">
+        <section
+          className="attendance-metrics"
+          aria-label="Monthly attendance summary"
+        >
+          <article className="attendance-metric attendance-metric--present">
+            <div className="attendance-metric-label">Present</div>
+            <div className="attendance-metric-value">13</div>
+            <div className="attendance-metric-note">Days this month</div>
+          </article>
+          <article className="attendance-metric attendance-metric--absent">
+            <div className="attendance-metric-label">Absent</div>
+            <div className="attendance-metric-value">1</div>
+            <div className="attendance-metric-note">Day this month</div>
+          </article>
+          <article className="attendance-metric attendance-metric--hours">
+            <div className="attendance-metric-label">Average hours</div>
+            <div className="attendance-metric-value">8.2</div>
+            <div className="attendance-metric-note">Hours per workday</div>
+          </article>
         </section>
-        <section className="attendance-section">
-          <header>
-            <div>Date</div>
-            <div>Check In</div>
-            <div>Check Out</div>
-            <div>Hours</div>
-            <div>Status</div>
+
+        <section className="attendance-card" aria-label="Daily attendance records">
+          <header className="attendance-card-header">
+            <div>
+              <h2>Daily records</h2>
+              <p>Clock-in, clock-out, and hours by day</p>
+            </div>
+            <span className="attendance-period">November 2026</span>
           </header>
-          <aside className="attendance-records">
-            {attendanceRecords.map((item, index) => (
-              <div className="records-row" key={index}>
-                <div>{item.date}</div>
-                <div>{item.checkIn.slice(11, 16)}</div>
-                <div>{item.checkOut.slice(11, 16)}</div>
-                <div>{item.hours}</div>
-                <div>{item.status}</div>
-              </div>
-            ))}
-          </aside>
+
+          <div className="attendance-table-scroll">
+            <table className="attendance-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Check in</th>
+                  <th scope="col">Check out</th>
+                  <th scope="col">Hours worked</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {attendanceRecords.map((item) => (
+                  <tr key={item.date}>
+                    <td>
+                      <time dateTime={item.date}>
+                        {new Date(`${item.date}T00:00:00`).toLocaleDateString(
+                          "en-US",
+                          { month: "short", day: "numeric", year: "numeric" },
+                        )}
+                      </time>
+                    </td>
+                    <td>
+                      <time dateTime={item.checkIn}>
+                        {item.checkIn.slice(11, 16)}
+                      </time>
+                    </td>
+                    <td>
+                      <time dateTime={item.checkOut}>
+                        {item.checkOut.slice(11, 16)}
+                      </time>
+                    </td>
+                    <td>{item.hours} hrs</td>
+                    <td>
+                      <span
+                        className={`attendance-status attendance-status--${item.status.toLowerCase()}`}
+                      >
+                        {item.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       </main>
     </div>
