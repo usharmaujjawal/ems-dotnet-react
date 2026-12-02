@@ -5,39 +5,199 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-md);
   line-height: 1.5;
-  padding: 1rem;
+}
+
+.workHours-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  min-height: 8.8rem;
+  align-items: center;
+  padding: 1.6rem 4rem;
+  background: var(--color-white);
+  border-bottom: var(--border-width-sm) solid var(--dashboard-border);
+  backdrop-filter: blur(12px);
+}
+
+.workHours-heading {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.workHours-eyebrow {
+  color: var(--dashboard-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workHours-heading h1 {
+  color: var(--dashboard-ink);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.workHours-heading > p:last-child {
+  color: var(--dashboard-muted);
+  font-size: var(--font-size-sm);
 }
 
 .workHours-sections {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  max-width: 156rem;
+  grid-template-columns: minmax(28rem, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1.8rem;
+  margin: 0 auto;
+  padding: 3.2rem 4rem 4rem;
 }
 
 .workHours-sections > aside {
-  padding: 1rem;
+  min-width: 0;
+  overflow: hidden;
   background: var(--color-white);
   border: var(--border-width-sm) solid var(--dashboard-border);
   border-radius: var(--radius-xl);
 }
 
 .workHours-section-logHours {
-  border: 1px solid blue;
-
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.8rem;
+  padding: 2rem;
+}
+
+.workHours-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.workHours-card-header h2 {
+  color: var(--dashboard-ink);
+  font-size: var(--font-size-lg-compact);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.workHours-card-header p {
+  margin-top: 0.3rem;
+  color: var(--dashboard-muted);
+  font-size: var(--font-size-sm);
+}
+
+.workHours-section-logHours > div {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.workHours-section-logHours label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.workHours-section-logHours select,
+.workHours-section-logHours input,
+.workHours-section-logHours textarea {
+  width: 100%;
+  min-height: 4.2rem;
+  padding: 0.9rem 1.2rem;
+  color: var(--dashboard-ink);
+  background: var(--color-white);
+  border: var(--border-width-sm) solid var(--dashboard-border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.workHours-section-logHours textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.workHours-section-logHours input::placeholder,
+.workHours-section-logHours textarea::placeholder {
+  color: var(--dashboard-muted);
+}
+
+.workHours-section-logHours select:focus,
+.workHours-section-logHours input:focus,
+.workHours-section-logHours textarea:focus {
+  border-color: var(--dashboard-green);
+  outline: none;
+}
+
+.workHours-section-logHours button {
+  display: inline-flex;
+  min-height: 4.2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  color: var(--color-white);
+  background: var(--dashboard-green);
+  border: var(--border-width-sm) solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.workHours-section-logHours button:hover {
+  background: var(--color-background-primary);
+}
+
+.workHours-section-logHours button:focus-visible,
+.workHours-section-logHours select:focus-visible,
+.workHours-section-logHours input:focus-visible,
+.workHours-section-logHours textarea:focus-visible {
+  outline: 0.2rem solid var(--dashboard-green);
+  outline-offset: 0.2rem;
+}
+
+.workHours-section-recent > .workHours-card-header {
+  padding: 2rem;
+  border-bottom: var(--border-width-sm) solid var(--dashboard-border);
+}
+
+.workHours-table-scroll {
+  overflow-x: auto;
 }
 
 .workHours-table {
   width: 100%;
+  min-width: 58rem;
+  border-collapse: collapse;
   text-align: left;
 }
 
 .workHours-table th,
 .workHours-table td {
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 1.6rem;
   border-bottom: var(--border-width-sm) solid var(--dashboard-border);
+  vertical-align: middle;
+}
+
+.workHours-table thead th {
+  color: var(--dashboard-muted);
+  background: var(--dashboard-canvas);
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.workHours-table tbody td {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
 }
 
 .workHours-table tbody tr:last-child td {
@@ -48,11 +208,58 @@
   background: var(--dashboard-canvas);
 }
 
-.workHours-table thead th {
-  color: var(--dashboard-muted);
+.workHours-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  background: var(--dashboard-canvas);
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-xs);
   font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
+}
+
+.workHours-status--approved {
+  color: var(--dashboard-green);
+}
+
+.workHours-status--pending {
+  color: var(--color-text-secondary);
+}
+
+.workHours-status--rejected {
+  color: var(--color-text-error);
+}
+
+@media (max-width: 900px) {
+  .workHours-sections {
+    grid-template-columns: 1fr;
+    padding-right: 2.4rem;
+    padding-left: 2.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .workHours-header {
+    position: static;
+    padding: 2rem 1.8rem;
+  }
+
+  .workHours-sections {
+    gap: 1.4rem;
+    padding: 1.8rem 1.2rem 2.4rem;
+  }
+
+  .workHours-section-logHours {
+    gap: 1.4rem;
+    padding: 1.6rem;
+  }
+
+  .workHours-section-recent > .workHours-card-header {
+    padding: 1.6rem;
+  }
+
+  .workHours-table th,
+  .workHours-table td {
+    padding: 1.3rem 1.4rem;
+  }
 }
