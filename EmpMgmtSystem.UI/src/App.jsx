@@ -8,6 +8,8 @@ import Employees from "./pages/Employees/Employees";
 
 import Attendance from "./pages/Attendance/Attendance";
 
+import WorkHours from "./pages/WorkHours/WorkHours";
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -18,6 +20,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/employees" element={<Employees />} />
         <Route path="/attendance" element={<Attendance />} />
+        <Route path="/workHours" element={<WorkHours />} />
       </Routes>
     </BrowserRouter>
   );

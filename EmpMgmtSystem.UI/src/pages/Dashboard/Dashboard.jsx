@@ -133,7 +133,7 @@ function Dashboard() {
               </li>
               <li className="left-panel--icons">
                 <Clock24Regular />
-                <span>Work hours</span>
+                <span onClick={() => navigate("/workHours")}>Work hours</span>
               </li>
               <li className="left-panel--icons">
                 <Beach24Regular />

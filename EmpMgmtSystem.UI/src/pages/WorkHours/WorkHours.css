@@ -1,0 +1,58 @@
+.workHours-container {
+  min-height: 100vh;
+  color: var(--dashboard-ink);
+  background: var(--dashboard-canvas);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  padding: 1rem;
+}
+
+.workHours-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.workHours-sections > aside {
+  padding: 1rem;
+  background: var(--color-white);
+  border: var(--border-width-sm) solid var(--dashboard-border);
+  border-radius: var(--radius-xl);
+}
+
+.workHours-section-logHours {
+  border: 1px solid blue;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.workHours-table {
+  width: 100%;
+  text-align: left;
+}
+
+.workHours-table th,
+.workHours-table td {
+  padding: 1.5rem 2rem;
+  border-bottom: var(--border-width-sm) solid var(--dashboard-border);
+}
+
+.workHours-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.workHours-table tbody tr:hover {
+  background: var(--dashboard-canvas);
+}
+
+.workHours-table thead th {
+  color: var(--dashboard-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
